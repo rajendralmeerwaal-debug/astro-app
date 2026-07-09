@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", "Marcellus", Georgia, serif;
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #FAF6F0; /* Warm off-white / cream background */
+  background-image: radial-gradient(circle at 50% 50%, #FDFBF7 0%, #FAF6F0 100%);
+  background-attachment: fixed;
+  color: #24221F; /* Soft, warm charcoal-espresso text */
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Force dark styles when dark class is applied to root element */
+.dark body {
+  background-color: #03070d;
+  background-image: radial-gradient(circle at 50% 50%, #0c1424 0%, #03070d 100%);
+  color: #f8fafc;
+}
+
+/* Custom scrollbar matching Artistic Light Theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 83, 9, 0.2);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 83, 9, 0.4);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.4);
+}
+
+/* Custom orbit animation keyframes for planetary rotation */
+@keyframes celestial-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin {
+  animation: celestial-orbit var(--duration, 20s) linear infinite;
+}
+
+/* Custom print media styles for multi-page high-fidelity PDF outputs */
+@media print {
+  html, body {
+    background: #FFF !important;
+    color: #000 !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Force hide all standard screen elements during printing */
+  header, footer, nav, button, [role="dialog"], .print\:hidden {
+    display: none !important;
+  }
+
+  .print\:block {
+    display: block !important;
+  }
+
+  #print-report-container {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFF !important;
+  }
+
+  .print-page {
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    box-sizing: border-box;
+    width: 100% !important;
+    min-height: 297mm; /* Standard A4 height */
+    padding: 20mm 15mm !important;
+    margin: 0 !important;
+    background: #FFF !important;
+    overflow: hidden !important;
+  }
+
+  /* Prevent page breaks inside cards, tables, or charts */
+  .no-break-inside {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+
